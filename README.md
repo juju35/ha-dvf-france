@@ -19,6 +19,17 @@ Track nearby French property sales (DVF open data): median price per m², transa
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-dvf-france&category=integration)
 
+## Features
+
+- Median price per m², transaction count, average surface, and latest sale price sensors
+- Config flow validated on 5-character INSEE commune code and search radius
+- 12-hour polling with `aiohttp.ClientTimeout(total=15)` and parameterized queries
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+- Outbound access to `api.cquest.org` (French DVF open data)
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
