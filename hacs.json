@@ -1,0 +1,8 @@
+{
+  "name": "Property Sales France",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "dvf_france.zip",
+  "homeassistant": "2025.8.0"
+}

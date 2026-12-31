@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": {
+      "median_price_m2": { "default": "mdi:currency-eur" },
+      "transactions_count": { "default": "mdi:home-analytics" },
+      "latest_sale_price": { "default": "mdi:cash" },
+      "avg_surface": { "default": "mdi:ruler-square" }
+    }
+  }
+}

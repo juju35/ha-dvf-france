@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Valeurs foncières (DVF)",
+        "data": {
+          "commune_code": "Code INSEE de la commune",
+          "radius_m": "Rayon (m)"
+        }
+      }
+    },
+    "error": {
+      "invalid_commune": "Saisissez un code INSEE à 5 caractères"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Prix médian au m²"
+      },
+      "transactions_count": {
+        "name": "Transactions"
+      },
+      "latest_sale_price": {
+        "name": "Dernière vente"
+      },
+      "avg_surface": {
+        "name": "Surface moyenne"
+      }
+    }
+  }
+}
