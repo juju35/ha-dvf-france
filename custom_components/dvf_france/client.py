@@ -37,8 +37,10 @@ def summarize_transactions(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 async def fetch_dvf_summary(session: Any, commune_code: str, radius_m: int = 500) -> dict[str, Any]:
     """Fetch DVF transactions for a French commune INSEE code."""
-    url = f"{DVF_API_URL}?code_commune={commune_code}&dist={radius_m}"
-    async with session.get(url, timeout=15) as resp:
+    import aiohttp
+
+    params = {"code_commune": commune_code, "dist": radius_m}
+    async with session.get(DVF_API_URL, params=params, timeout=aiohttp.ClientTimeout(total=15)) as resp:
         resp.raise_for_status()
         payload = await resp.json()
     return summarize_transactions(payload.get("resultats", []))
