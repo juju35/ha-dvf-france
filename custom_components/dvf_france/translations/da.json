@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Boligsalg i Frankrig",
+        "description": "Punktet og radiussen, der følges, højst {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Område"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Tjenesten svarer ikke. Prøv igen senere.",
+      "radius_too_large": "Radiussen er for stor: højst {max}."
+    },
+    "abort": {
+      "already_configured": "Allerede konfigureret"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Medianpris pr. m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Salg"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Seneste salgspris"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Gennemsnitligt areal"
       }
     }
   }

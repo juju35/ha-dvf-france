@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Πωλήσεις ακινήτων στη Γαλλία",
+        "description": "Το σημείο και η ακτίνα παρακολούθησης, έως {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Περιοχή"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Η υπηρεσία δεν απαντά. Δοκιμάστε αργότερα.",
+      "radius_too_large": "Η ακτίνα είναι πολύ μεγάλη: έως {max}."
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Διάμεση τιμή ανά m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Πωλήσεις"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Τιμή τελευταίας πώλησης"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Μέση επιφάνεια"
       }
     }
   }

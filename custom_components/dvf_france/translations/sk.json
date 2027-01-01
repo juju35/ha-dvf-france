@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Predaje nehnuteľností vo Francúzsku",
+        "description": "Bod a polomer na sledovanie, najviac {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Oblasť"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Služba neodpovedá. Skúste to neskôr.",
+      "radius_too_large": "Polomer je príliš veľký: najviac {max}."
+    },
+    "abort": {
+      "already_configured": "Už je nakonfigurované"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Medián ceny za m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Predaje"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Cena posledného predaja"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Priemerná plocha"
       }
     }
   }

@@ -2,15 +2,19 @@
   "config": {
     "step": {
       "user": {
-        "title": "Valeurs foncières (DVF)",
+        "title": "Ventes immobilières en France",
+        "description": "Le point et le rayon à surveiller, {max} au plus.",
         "data": {
-          "commune_code": "Code INSEE de la commune",
-          "radius_m": "Rayon (m)"
+          "location": "Zone"
         }
       }
     },
     "error": {
-      "invalid_commune": "Saisissez un code INSEE à 5 caractères"
+      "cannot_connect": "Le service ne répond pas. Réessayez plus tard.",
+      "radius_too_large": "Le rayon est trop grand : {max} au plus."
+    },
+    "abort": {
+      "already_configured": "Déjà configuré"
     }
   },
   "entity": {
@@ -19,10 +23,10 @@
         "name": "Prix médian au m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Ventes"
       },
       "latest_sale_price": {
-        "name": "Dernière vente"
+        "name": "Prix de la dernière vente"
       },
       "avg_surface": {
         "name": "Surface moyenne"

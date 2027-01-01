@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Immobilienverkäufe in Frankreich",
+        "description": "Der Punkt und der Radius, höchstens {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Gebiet"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Der Dienst antwortet nicht. Versuche es später erneut.",
+      "radius_too_large": "Der Radius ist zu groß: höchstens {max}."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Medianpreis pro m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Verkäufe"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Preis des letzten Verkaufs"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Durchschnittliche Fläche"
       }
     }
   }

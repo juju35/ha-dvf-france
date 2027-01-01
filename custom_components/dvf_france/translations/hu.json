@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Ingatlaneladások Franciaországban",
+        "description": "A figyelt pont és sugár, legfeljebb {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Terület"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "A szolgáltatás nem válaszol. Próbálja később.",
+      "radius_too_large": "A sugár túl nagy: legfeljebb {max}."
+    },
+    "abort": {
+      "already_configured": "Már be van állítva"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Medián ár m²-enként"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Eladások"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Legutóbbi eladási ár"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Átlagos alapterület"
       }
     }
   }

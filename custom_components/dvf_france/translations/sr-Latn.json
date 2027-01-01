@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Prodaja nekretnina u Francuskoj",
+        "description": "Tačka i poluprečnik za praćenje, najviše {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Područje"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Usluga ne odgovara. Pokušajte kasnije.",
+      "radius_too_large": "Poluprečnik je prevelik: najviše {max}."
+    },
+    "abort": {
+      "already_configured": "Već je podešeno"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Medijalna cena po m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Prodaje"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Cena poslednje prodaje"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Prosečna površina"
       }
     }
   }

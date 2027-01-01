@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Fastighetsförsäljningar i Frankrike",
+        "description": "Punkten och radien att bevaka, högst {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Område"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Tjänsten svarar inte. Försök igen senare.",
+      "radius_too_large": "Radien är för stor: högst {max}."
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Medianpris per m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Försäljningar"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Senaste försäljningspris"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Genomsnittlig yta"
       }
     }
   }

@@ -1,4 +1,4 @@
-"""Config flow for Property Sales France."""
+"""Config flow of Property Sales France."""
 
 from __future__ import annotations
 
@@ -6,33 +6,46 @@ from typing import Any
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.const import CONF_LATITUDE, CONF_LOCATION, CONF_LONGITUDE, CONF_RADIUS
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import LocationSelector, LocationSelectorConfig
 
-from .const import CONF_COMMUNE, CONF_RADIUS_M, DEFAULT_RADIUS_M, DOMAIN
+from .client import ApiError, fetch_sales
+from .const import DEFAULT_RADIUS_M, DOMAIN, MAX_RADIUS_M
 
 
 class DvfConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle config flow for Property Sales France."""
+    """Asks for the area to watch, the home of Home Assistant by default."""
 
     VERSION = 1
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
+        home = self.hass.config
+        area = {CONF_LATITUDE: home.latitude, CONF_LONGITUDE: home.longitude, CONF_RADIUS: DEFAULT_RADIUS_M}
         if user_input is not None:
-            code = str(user_input[CONF_COMMUNE]).strip()
-            if len(code) != 5 or not code.isalnum():
-                errors[CONF_COMMUNE] = "invalid_commune"
+            area = {CONF_RADIUS: DEFAULT_RADIUS_M, **user_input[CONF_LOCATION]}
+            lat, lon, radius = area[CONF_LATITUDE], area[CONF_LONGITUDE], round(area[CONF_RADIUS])
+            await self.async_set_unique_id(f"{lat:.4f}_{lon:.4f}")
+            self._abort_if_unique_id_configured()
+            if radius > MAX_RADIUS_M:
+                errors["base"] = "radius_too_large"
             else:
-                await self.async_set_unique_id(f"{DOMAIN}_{code}")
-                self._abort_if_unique_id_configured()
-                return self.async_create_entry(
-                    title=f"DVF {code}",
-                    data={CONF_COMMUNE: code, CONF_RADIUS_M: int(user_input[CONF_RADIUS_M])},
-                )
-
+                try:
+                    await fetch_sales(async_get_clientsession(self.hass), lat, lon, radius)
+                except ApiError:
+                    errors["base"] = "cannot_connect"
+                else:
+                    return self.async_create_entry(
+                        title="Property sales", data={CONF_LATITUDE: lat, CONF_LONGITUDE: lon, CONF_RADIUS: radius}
+                    )
         schema = vol.Schema(
             {
-                vol.Required(CONF_COMMUNE, default="35238"): str,
-                vol.Optional(CONF_RADIUS_M, default=DEFAULT_RADIUS_M): vol.All(int, vol.Range(min=100, max=5000)),
+                vol.Required(CONF_LOCATION, default=area): LocationSelector(
+                    LocationSelectorConfig(radius=True, icon="mdi:home-search")
+                )
             }
         )
-        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
+        return self.async_show_form(
+            step_id="user", data_schema=schema, errors=errors, description_placeholders={"max": "700 m"}
+        )

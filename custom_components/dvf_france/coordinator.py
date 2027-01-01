@@ -1,4 +1,4 @@
-"""DataUpdateCoordinator for Property Sales France."""
+"""DataUpdateCoordinator of Property Sales France."""
 
 from __future__ import annotations
 
@@ -6,32 +6,33 @@ import logging
 from datetime import timedelta
 from typing import Any
 
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE, CONF_RADIUS
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .client import fetch_dvf_summary
-from .const import CONF_COMMUNE, CONF_RADIUS_M, DEFAULT_RADIUS_M, DOMAIN, UPDATE_INTERVAL_HOURS
+from .client import ApiError, fetch_sales
+from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
+type DvfConfigEntry = ConfigEntry[DvfCoordinator]
+
 
 class DvfCoordinator(DataUpdateCoordinator[dict[str, Any]]):
-    """Polls DVF open data for a configured commune."""
+    """Reads the sales around a point."""
 
-    def __init__(self, hass: HomeAssistant, config: dict[str, Any]) -> None:
-        super().__init__(
-            hass,
-            _LOGGER,
-            name=DOMAIN,
-            update_interval=timedelta(hours=UPDATE_INTERVAL_HOURS),
-        )
-        self.commune_code = str(config[CONF_COMMUNE])
-        self.radius_m = int(config.get(CONF_RADIUS_M, DEFAULT_RADIUS_M))
+    config_entry: DvfConfigEntry
+
+    def __init__(self, hass: HomeAssistant, entry: DvfConfigEntry) -> None:
+        super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=timedelta(hours=24))
 
     async def _async_update_data(self) -> dict[str, Any]:
-        session = async_get_clientsession(self.hass)
+        area = self.config_entry.data
         try:
-            return await fetch_dvf_summary(session, self.commune_code, self.radius_m)
-        except Exception as err:
-            raise UpdateFailed(f"Error fetching DVF data: {err}") from err
+            return await fetch_sales(
+                async_get_clientsession(self.hass), area[CONF_LATITUDE], area[CONF_LONGITUDE], area[CONF_RADIUS]
+            )
+        except ApiError as err:
+            raise UpdateFailed(str(err)) from err

@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Vastgoedverkopen in Frankrijk",
+        "description": "Het punt en de straal om te volgen, hoogstens {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Gebied"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "De dienst reageert niet. Probeer het later opnieuw.",
+      "radius_too_large": "De straal is te groot: hoogstens {max}."
+    },
+    "abort": {
+      "already_configured": "Al geconfigureerd"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Mediane prijs per m²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Verkopen"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Prijs van de laatste verkoop"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Gemiddelde oppervlakte"
       }
     }
   }

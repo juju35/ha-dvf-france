@@ -2,30 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Property Sales France (DVF)",
+        "title": "Продажі нерухомості у Франції",
+        "description": "Точка та радіус спостереження, не більше {max}.",
         "data": {
-          "commune_code": "INSEE commune code",
-          "radius_m": "Radius (m)"
+          "location": "Область"
         }
       }
     },
     "error": {
-      "invalid_commune": "Enter a 5-character INSEE code"
+      "cannot_connect": "Служба не відповідає. Спробуйте пізніше.",
+      "radius_too_large": "Радіус завеликий: не більше {max}."
+    },
+    "abort": {
+      "already_configured": "Вже налаштовано"
     }
   },
   "entity": {
     "sensor": {
       "median_price_m2": {
-        "name": "Median price per m²"
+        "name": "Медіанна ціна за м²"
       },
       "transactions_count": {
-        "name": "Transactions"
+        "name": "Продажі"
       },
       "latest_sale_price": {
-        "name": "Latest sale price"
+        "name": "Ціна останнього продажу"
       },
       "avg_surface": {
-        "name": "Average surface"
+        "name": "Середня площа"
       }
     }
   }

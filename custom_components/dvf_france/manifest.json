@@ -1,7 +1,12 @@
 {
   "domain": "dvf_france",
   "name": "Property Sales France",
-  "codeowners": ["@juju35"],
+  "categories": [
+    "local_services"
+  ],
+  "codeowners": [
+    "@juju35"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/juju35/ha-dvf-france",
   "integration_type": "service",
