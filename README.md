@@ -62,7 +62,7 @@ Or manually:
 
 Go to **Settings → Devices & services → Add integration** and search for **Property Sales France**.
 
-Place the point on the map and set the radius (up to 700 m, 500 m by default). The point starts on the home set in Home Assistant. Add the integration again to watch another area.
+Give the area a name, place the point on the map and set the radius (up to 700 m, 500 m by default). The point starts on the home set in Home Assistant. Add the integration again to watch another area.
 
 ### Sensors
 

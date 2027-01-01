@@ -5,6 +5,7 @@
         "title": "Sprzedaż nieruchomości we Francji",
         "description": "Punkt i promień do obserwacji, najwyżej {max}.",
         "data": {
+          "name": "Nazwa",
           "location": "Obszar"
         }
       }

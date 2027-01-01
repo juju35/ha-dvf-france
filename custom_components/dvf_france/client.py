@@ -10,6 +10,7 @@ from statistics import median
 from typing import Any
 
 import aiohttp
+from homeassistant.core import HomeAssistant
 
 from .const import API_URL, HOMES, MAX_BYTES, MAX_PAGES, TIMEOUT, YEARS
 
@@ -33,9 +34,12 @@ async def _read(session: aiohttp.ClientSession, url: str, params: Any = None) ->
         raise ApiError(f"{type(err).__name__} from the service") from err
 
 
-async def _read_json(session: aiohttp.ClientSession, url: str, params: Any = None) -> dict[str, Any]:
+async def _read_json(
+    hass: HomeAssistant, session: aiohttp.ClientSession, url: str, params: Any = None
+) -> dict[str, Any]:
+    """An answer weighs several MB: it is read outside the event loop."""
     try:
-        payload = json.loads(await _read(session, url, params))
+        payload = await hass.async_add_executor_job(json.loads, await _read(session, url, params))
     except ValueError as err:
         raise ApiError("The answer is not JSON") from err
     if not isinstance(payload, dict):
@@ -97,7 +101,9 @@ def summarize(sales: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-async def fetch_sales(session: aiohttp.ClientSession, lat: float, lon: float, radius: float) -> dict[str, Any]:
+async def fetch_sales(
+    hass: HomeAssistant, session: aiohttp.ClientSession, lat: float, lon: float, radius: float
+) -> dict[str, Any]:
     """The sales of houses and flats of the last years within a radius."""
     dlat = radius / 111_320
     dlon = dlat / cos(radians(lat))
@@ -110,7 +116,7 @@ async def fetch_sales(session: aiohttp.ClientSession, lat: float, lon: float, ra
     }
     features: list[dict[str, Any]] = []
     for _ in range(MAX_PAGES):
-        payload = await _read_json(session, url, params)
+        payload = await _read_json(hass, session, url, params)
         found = payload.get("features")
         if not isinstance(found, list):
             raise ApiError("Unexpected answer")
@@ -119,4 +125,4 @@ async def fetch_sales(session: aiohttp.ClientSession, lat: float, lon: float, ra
         # The next page is asked to the same service only.
         if not isinstance(url, str) or not url.startswith(API_URL):
             break
-    return summarize(sales_within(features, lat, lon, radius))
+    return await hass.async_add_executor_job(lambda: summarize(sales_within(features, lat, lon, radius)))

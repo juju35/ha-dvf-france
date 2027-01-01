@@ -5,6 +5,7 @@
         "title": "Property sales in France",
         "description": "The point and the radius to watch, at most {max}.",
         "data": {
+          "name": "Name",
           "location": "Area"
         }
       }
