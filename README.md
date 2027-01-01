@@ -15,20 +15,23 @@
 <p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-dvf-france">star on GitHub ⭐</a><br>
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Track nearby French property sales (DVF open data): median price per m², transaction count, average surface, and latest sale price.
+Property sales around a point in France, from the DVF open data: median price per m², number of sales, average surface and latest sale.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-dvf-france&category=integration)
 
 ## Features
 
-- Median price per m², transaction count, average surface, and latest sale price sensors
-- Config flow validated on 5-character INSEE commune code and search radius
-- 12-hour polling with `aiohttp.ClientTimeout(total=15)` and parameterized queries
+- **Houses and flats sold on their own**, over the last 5 full years and the current one
+- **A true circle** around your point, not a whole town
+- **Several areas**: one device per area
+- Update every 24 hours; the source itself is published twice a year
+- 22 languages, diagnostics without personal data
 
 ## Prerequisites
 
 - Home Assistant 2025.8.0 or newer
-- Outbound access to `api.cquest.org` (French DVF open data)
+- Outbound access to `apidf-preprod.cerema.fr` (Cerema, DVF+ open data)
+- A point in France; Alsace, Moselle and Mayotte are not in the DVF data
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -57,9 +60,24 @@ Or manually:
 
 ## Configuration
 
-Add the integration via **Settings → Devices & Services → Add integration → Property Sales France**.
+Go to **Settings → Devices & services → Add integration** and search for **Property Sales France**.
+
+Place the point on the map and set the radius (up to 700 m, 500 m by default). The point starts on the home set in Home Assistant. Add the integration again to watch another area.
+
+### Sensors
+
+| Sensor | Description |
+|---|---|
+| Median price per m² | Of every sale with a surface |
+| Sales | Number of sales |
+| Average surface | In m² |
+| Latest sale price | With its `date` as an attribute |
 
 ## How it works
+
+The integration asks for the sales of the square around your circle, then keeps those whose parcel is inside the circle. A sale without a built surface or a price is left out. The service answers for squares of 0.02° at most, hence the limit of the radius.
+
+The square that holds your area is sent to the Cerema; the diagnostics hold neither the point nor the sales.
 
 To debug:
 
@@ -73,9 +91,13 @@ logger:
 ## Development
 
 ```bash
+pip install -r requirements_test.txt
 uvx ruff check .
-uv run --with pytest pytest
+uvx ruff format --check .
+pytest
 ```
+
+The CI runs the tests on the latest Home Assistant and on 2025.8.0, the oldest supported.
 
 ### Releasing
 
