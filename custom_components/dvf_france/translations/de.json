@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Immobilienverkäufe in Frankreich",
+        "description": "Der Punkt und der Radius, höchstens {max}.",
+        "data": {
+          "name": "Bezeichnung",
+          "location": "Gebiet"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Dienst antwortet nicht. Versuche es später erneut.",
+      "radius_too_large": "Der Radius ist zu groß: höchstens {max}."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Medianpreis pro m²"
+      },
+      "transactions_count": {
+        "name": "Verkäufe"
+      },
+      "latest_sale_price": {
+        "name": "Preis des letzten Verkaufs"
+      },
+      "avg_surface": {
+        "name": "Durchschnittliche Fläche"
+      }
+    }
+  }
+}

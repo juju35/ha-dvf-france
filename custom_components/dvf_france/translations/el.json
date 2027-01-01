@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Πωλήσεις ακινήτων στη Γαλλία",
+        "description": "Το σημείο και η ακτίνα παρακολούθησης, έως {max}.",
+        "data": {
+          "name": "Όνομα",
+          "location": "Περιοχή"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Η υπηρεσία δεν απαντά. Δοκιμάστε αργότερα.",
+      "radius_too_large": "Η ακτίνα είναι πολύ μεγάλη: έως {max}."
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Διάμεση τιμή ανά m²"
+      },
+      "transactions_count": {
+        "name": "Πωλήσεις"
+      },
+      "latest_sale_price": {
+        "name": "Τιμή τελευταίας πώλησης"
+      },
+      "avg_surface": {
+        "name": "Μέση επιφάνεια"
+      }
+    }
+  }
+}

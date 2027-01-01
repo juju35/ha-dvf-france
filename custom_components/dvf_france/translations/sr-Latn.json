@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Prodaja nekretnina u Francuskoj",
+        "description": "Tačka i poluprečnik za praćenje, najviše {max}.",
+        "data": {
+          "name": "Naziv",
+          "location": "Područje"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usluga ne odgovara. Pokušajte kasnije.",
+      "radius_too_large": "Poluprečnik je prevelik: najviše {max}."
+    },
+    "abort": {
+      "already_configured": "Već je podešeno"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Medijalna cena po m²"
+      },
+      "transactions_count": {
+        "name": "Prodaje"
+      },
+      "latest_sale_price": {
+        "name": "Cena poslednje prodaje"
+      },
+      "avg_surface": {
+        "name": "Prosečna površina"
+      }
+    }
+  }
+}

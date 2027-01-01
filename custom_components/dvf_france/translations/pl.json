@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sprzedaż nieruchomości we Francji",
+        "description": "Punkt i promień do obserwacji, najwyżej {max}.",
+        "data": {
+          "name": "Nazwa",
+          "location": "Obszar"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usługa nie odpowiada. Spróbuj później.",
+      "radius_too_large": "Promień jest za duży: najwyżej {max}."
+    },
+    "abort": {
+      "already_configured": "Już skonfigurowano"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Mediana ceny za m²"
+      },
+      "transactions_count": {
+        "name": "Sprzedaże"
+      },
+      "latest_sale_price": {
+        "name": "Cena ostatniej sprzedaży"
+      },
+      "avg_surface": {
+        "name": "Średnia powierzchnia"
+      }
+    }
+  }
+}

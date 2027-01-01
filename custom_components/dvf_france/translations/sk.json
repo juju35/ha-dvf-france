@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Predaje nehnuteľností vo Francúzsku",
+        "description": "Bod a polomer na sledovanie, najviac {max}.",
+        "data": {
+          "name": "Názov",
+          "location": "Oblasť"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Služba neodpovedá. Skúste to neskôr.",
+      "radius_too_large": "Polomer je príliš veľký: najviac {max}."
+    },
+    "abort": {
+      "already_configured": "Už je nakonfigurované"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Medián ceny za m²"
+      },
+      "transactions_count": {
+        "name": "Predaje"
+      },
+      "latest_sale_price": {
+        "name": "Cena posledného predaja"
+      },
+      "avg_surface": {
+        "name": "Priemerná plocha"
+      }
+    }
+  }
+}

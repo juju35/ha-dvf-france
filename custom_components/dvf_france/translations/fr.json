@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ventes immobilières en France",
+        "description": "Le point et le rayon à surveiller, {max} au plus.",
+        "data": {
+          "name": "Nom",
+          "location": "Zone"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Le service ne répond pas. Réessayez plus tard.",
+      "radius_too_large": "Le rayon est trop grand : {max} au plus."
+    },
+    "abort": {
+      "already_configured": "Déjà configuré"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Prix médian au m²"
+      },
+      "transactions_count": {
+        "name": "Ventes"
+      },
+      "latest_sale_price": {
+        "name": "Prix de la dernière vente"
+      },
+      "avg_surface": {
+        "name": "Surface moyenne"
+      }
+    }
+  }
+}

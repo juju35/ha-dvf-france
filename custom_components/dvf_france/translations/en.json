@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Property sales in France",
+        "description": "The point and the radius to watch, at most {max}.",
+        "data": {
+          "name": "Name",
+          "location": "Area"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The service does not answer. Try again later.",
+      "radius_too_large": "The radius is too large: at most {max}."
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Median price per m²"
+      },
+      "transactions_count": {
+        "name": "Sales"
+      },
+      "latest_sale_price": {
+        "name": "Latest sale price"
+      },
+      "avg_surface": {
+        "name": "Average surface"
+      }
+    }
+  }
+}

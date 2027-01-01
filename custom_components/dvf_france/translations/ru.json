@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Продажи недвижимости во Франции",
+        "description": "Точка и радиус наблюдения, не более {max}.",
+        "data": {
+          "name": "Название",
+          "location": "Область"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Служба не отвечает. Повторите попытку позже.",
+      "radius_too_large": "Радиус слишком велик: не более {max}."
+    },
+    "abort": {
+      "already_configured": "Уже настроено"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Медианная цена за м²"
+      },
+      "transactions_count": {
+        "name": "Продажи"
+      },
+      "latest_sale_price": {
+        "name": "Цена последней продажи"
+      },
+      "avg_surface": {
+        "name": "Средняя площадь"
+      }
+    }
+  }
+}

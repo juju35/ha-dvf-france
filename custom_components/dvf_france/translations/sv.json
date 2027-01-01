@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fastighetsförsäljningar i Frankrike",
+        "description": "Punkten och radien att bevaka, högst {max}.",
+        "data": {
+          "name": "Namn",
+          "location": "Område"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tjänsten svarar inte. Försök igen senare.",
+      "radius_too_large": "Radien är för stor: högst {max}."
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Medianpris per m²"
+      },
+      "transactions_count": {
+        "name": "Försäljningar"
+      },
+      "latest_sale_price": {
+        "name": "Senaste försäljningspris"
+      },
+      "avg_surface": {
+        "name": "Genomsnittlig yta"
+      }
+    }
+  }
+}

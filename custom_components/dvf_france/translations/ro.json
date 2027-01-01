@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vânzări imobiliare în Franța",
+        "description": "Punctul și raza de urmărit, cel mult {max}.",
+        "data": {
+          "name": "Nume",
+          "location": "Zonă"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Serviciul nu răspunde. Încercați mai târziu.",
+      "radius_too_large": "Raza este prea mare: cel mult {max}."
+    },
+    "abort": {
+      "already_configured": "Deja configurat"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Preț median pe m²"
+      },
+      "transactions_count": {
+        "name": "Vânzări"
+      },
+      "latest_sale_price": {
+        "name": "Prețul ultimei vânzări"
+      },
+      "avg_surface": {
+        "name": "Suprafață medie"
+      }
+    }
+  }
+}

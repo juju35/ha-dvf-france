@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ventas inmobiliarias en Francia",
+        "description": "El punto y el radio que vigilar, {max} como máximo.",
+        "data": {
+          "name": "Nombre",
+          "location": "Zona"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "El servicio no responde. Inténtalo más tarde.",
+      "radius_too_large": "El radio es demasiado grande: {max} como máximo."
+    },
+    "abort": {
+      "already_configured": "Ya está configurado"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "median_price_m2": {
+        "name": "Precio mediano por m²"
+      },
+      "transactions_count": {
+        "name": "Ventas"
+      },
+      "latest_sale_price": {
+        "name": "Precio de la última venta"
+      },
+      "avg_surface": {
+        "name": "Superficie media"
+      }
+    }
+  }
+}
