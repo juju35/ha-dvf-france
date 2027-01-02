@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- The sales just inside the radius are no longer left out
+- In the far north of France, the largest radius no longer asks for more than the service answers
+
 ## 1.0.1 - 2027-01-01
 
 ### Fixes

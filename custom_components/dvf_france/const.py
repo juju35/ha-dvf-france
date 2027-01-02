@@ -17,3 +17,5 @@ TIMEOUT: Final = 60
 DEFAULT_RADIUS_M: Final = 500
 # The service answers for a square of 0.02 degree at most.
 MAX_RADIUS_M: Final = 700
+# Half of that square, less the rounding: in the far north of France, 700 m of longitude are a little more.
+MAX_HALF_BOX: Final = 0.00999
