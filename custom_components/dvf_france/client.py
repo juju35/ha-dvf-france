@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator
 from datetime import date
-from math import asin, cos, radians, sin, sqrt
+from math import asin, cos, degrees, radians, sin, sqrt
 from statistics import median
 from typing import Any
 
 import aiohttp
 from homeassistant.core import HomeAssistant
 
-from .const import API_URL, HOMES, MAX_BYTES, MAX_PAGES, TIMEOUT, YEARS
+from .const import API_URL, HOMES, MAX_BYTES, MAX_HALF_BOX, MAX_PAGES, TIMEOUT, YEARS
 
 
 class ApiError(Exception):
@@ -105,8 +105,10 @@ async def fetch_sales(
     hass: HomeAssistant, session: aiohttp.ClientSession, lat: float, lon: float, radius: float
 ) -> dict[str, Any]:
     """The sales of houses and flats of the last years within a radius."""
-    dlat = radius / 111_320
-    dlon = dlat / cos(radians(lat))
+    # Enclose the same spherical cap used by distance_m, including its boundary.
+    angle = radius / 6371000.0
+    dlat = min(MAX_HALF_BOX, degrees(angle) + 0.00001)
+    dlon = min(MAX_HALF_BOX, degrees(asin(min(1.0, sin(angle) / cos(radians(lat))))) + 0.00001)
     url: str | None = API_URL
     params: dict[str, Any] | None = {
         "in_bbox": f"{lon - dlon:.5f},{lat - dlat:.5f},{lon + dlon:.5f},{lat + dlat:.5f}",
