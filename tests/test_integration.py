@@ -56,6 +56,8 @@ async def test_sensors(hass, aioclient_mock) -> None:
     latest = hass.states.get("sensor.property_sales_latest_sale_price")
     assert (latest.state, latest.attributes["date"]) == ("200000", "2025-09-01")
     box = [float(v) for v in aioclient_mock.mock_calls[0][1].query["in_bbox"].split(",")]
+    # 0.004496 degrees north is just inside the 500 m circle.
+    assert box[3] >= LAT + 0.004496
     assert max(box[2] - box[0], box[3] - box[1]) <= 0.02
 
 
