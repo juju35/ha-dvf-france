@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "dvf_france"
-VERSION: Final = "1.0.1"
+VERSION: Final = "1.0.2"
 
 API_URL: Final = "https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/"
 ATTRIBUTION: Final = "DVF+ open data, DGFiP and Cerema"
